@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>214 | Energised Attar</title>
-  <meta name="description" content="Energised attar, 6ml for ₹149, in Oud+Rose, Jannat ul Firdaus and Kasturi. Energised at temples and by practitioners. Order on WhatsApp." />
+  <meta name="description" content="Energised attar, 6ml for ₹149, or any 3 for ₹399. Oud+Rose, Jannat ul Firdaus and Kasturi. Energised at temples and by practitioners. Order on WhatsApp." />
   <meta property="og:title" content="214 | Energised Attar" />
-  <meta property="og:description" content="Energised attar, 6ml for ₹149, in Oud+Rose, Jannat ul Firdaus and Kasturi. Energised at temples and by practitioners. Order on WhatsApp." />
+  <meta property="og:description" content="Energised attar, 6ml for ₹149, or any 3 for ₹399. Oud+Rose, Jannat ul Firdaus and Kasturi. Energised at temples and by practitioners. Order on WhatsApp." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="214" />
   <meta property="og:url" content="https://214.co.in/" />
@@ -78,12 +78,31 @@
     .attar { padding: 3.5rem 1.5rem; background: #F5E6DA; }
     .attar h2 { color: #8F1D10; }
     .attar .sub { margin: 0.5rem 0 1.75rem; max-width: 34rem; }
-    .attar-grid { display: grid; gap: 1rem; }
-    .attar-card { background: var(--tint); border-top: 4px solid #8F1D10; padding: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; }
-    .attar-card h3 { font-size: 1.35rem; color: #2C2C2C; }
-    .attar-card .price { font-size: 1.7rem; font-weight: 600; line-height: 1.3; margin: 0.4rem 0 1.1rem; }
-    .attar-card .price span { font-size: 1rem; font-weight: 400; }
-    .attar .note { font-size: 0.9rem; margin-top: 1.5rem; max-width: 38rem; }
+    .picker { background: #FBF6EE; border-top: 4px solid #8F1D10; max-width: 46rem; }
+    .pick-row { display: grid; gap: 0.9rem; padding: 1.25rem; border-bottom: 1px solid #E6D6C4; }
+    .pick-info h3 { font-size: 1.3rem; color: #2C2C2C; }
+    .pick-info p { margin-top: 0.3rem; max-width: 28rem; }
+    .attar .note { font-size: 0.9rem; margin-top: 1rem; max-width: 38rem; }
+    .attar .wrap > .note:first-of-type { margin-top: 1.5rem; }
+    .stepper { display: inline-flex; align-items: center; gap: 0.25rem; justify-self: start; }
+    .stepper button { width: 52px; height: 52px; border: 2px solid #8F1D10; background: #fff; color: #8F1D10; font-size: 1.6rem; line-height: 1; font-family: inherit; border-radius: 2px; cursor: pointer; }
+    .stepper button:hover { background: #F3D6CF; }
+    .stepper button:disabled { border-color: #C9B8A8; color: #8A7B6E; background: #F4ECE2; cursor: default; }
+    .stepper .qty { min-width: 2.75rem; text-align: center; font-size: 1.4rem; font-weight: 600; }
+    .pick-total { background: #2C2C2C; color: #F3EEE4; padding: 1.25rem; display: grid; gap: 1rem; }
+    .pick-total .total { font-size: 1.1rem; }
+    .pick-total .total strong { font-size: 1.9rem; color: #FFE3B0; margin: 0 0.4rem; }
+    .pick-total .hint { min-height: 1.5em; color: #FFD9A0; margin-top: 0.2rem; }
+    .pick-order { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; justify-self: start; background: #FFE3B0; color: #5A1408; padding: 0 1.6rem; font-weight: 600; text-decoration: none; border-radius: 2px; }
+    .pick-order[aria-disabled="true"] { background: #5A5A5A; color: #E0D8CC; cursor: not-allowed; }
+    .pick-fallback ul { list-style: none; display: grid; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .picker button:focus-visible, .pick-order:focus-visible { outline: 3px solid #E8B04A; outline-offset: 2px; }
+    .hero .hero-pack { font-size: 1rem; color: #FFD9A0; margin-top: 0.15rem; }
+    .wear { padding: 3.5rem 1.5rem; background: #FBF6EE; }
+    .wear h2 { color: #8F1D10; }
+    .wear-list { list-style: none; display: grid; gap: 0.7rem; max-width: 38rem; }
+    .wear-list li { padding-left: 1.4rem; position: relative; }
+    .wear-list li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.5rem; height: 0.5rem; background: #8F1D10; border-radius: 50%; }
     .hero .tagline { font-size: 0.95rem; letter-spacing: 0.02em; color: #FFD9A0; margin-bottom: 0.9rem; }
     .hero .hero-price { font-size: 1.5rem; font-weight: 600; color: #FFE3B0; margin-top: 0.6rem; }
     @media (max-width: 699px) {
@@ -130,7 +149,8 @@
       .hero-pic img { aspect-ratio: auto; object-fit: cover; object-position: 70% 50%; -webkit-mask-image: none; mask-image: none; }
     }
     @media (min-width: 820px) {
-      .attar-grid { grid-template-columns: repeat(3, 1fr); }
+      .pick-row { grid-template-columns: 1fr auto; align-items: center; padding: 1.25rem 1.75rem; }
+      .pick-total { grid-template-columns: 1fr auto; align-items: center; padding: 1.25rem 1.75rem; }
       .attar { padding: 4.5rem 1.5rem; }
       .strip { grid-template-columns: repeat(6, 1fr); }
       .split { grid-template-columns: 5fr 7fr; gap: 4rem; }
@@ -187,40 +207,90 @@
       <h1>Energised<br />Attar</h1>
       <p>A concentrated perfume oil you carry every day.</p>
       <p class="hero-price">6ml | ₹149</p>
+      <p class="hero-pack">Any 3 for ₹399</p>
       <div class="hero-links">
-        <a class="btn-light" href="https://wa.me/917386756611?text=Namaste%20214%20%F0%9F%99%8F%20I%27d%20like%20to%20order%20Energised%20Attar%206ml.%20Which%20fragrance%3A%20Oud%2BRose%2C%20Jannat%20ul%20Firdaus%20or%20Kasturi%3F" target="_blank" rel="noopener">Order on WhatsApp</a>
-        <a href="#attar">See the three fragrances</a>
+        <a class="btn-light" href="#attar">Pick your attar</a>
       </div>
     </div>
   </section>
 
-  <section class="attar" id="attar">
+  <section class="attar" id="attar" aria-labelledby="pick-h">
     <div class="wrap">
-      <h2>Three fragrances</h2>
-      <p class="sub">Energised at temples and by practitioners. 6ml, ₹149 each.</p>
-      <!-- TODO: real bottle photo once sent; no photo until then. Fragrance descriptions not confirmed, so not shown. -->
-      <div class="attar-grid">
-      <article class="attar-card" style="--tint:#F3D6CF">
-        <h3>Oud+Rose</h3>
-        <p class="price">₹149 <span>for 6ml</span></p>
-        <a class="btn-primary" href="https://wa.me/917386756611?text=Namaste%20214%20%F0%9F%99%8F%20I%27d%20like%20to%20order%20Oud%2BRose%20Attar%206ml" target="_blank" rel="noopener" aria-label="Order Oud+Rose on WhatsApp">Order on WhatsApp</a>
-      </article>
-      <article class="attar-card" style="--tint:#E3E9D2">
-        <h3>Jannat ul Firdaus</h3>
-        <p class="price">₹149 <span>for 6ml</span></p>
-        <a class="btn-primary" href="https://wa.me/917386756611?text=Namaste%20214%20%F0%9F%99%8F%20I%27d%20like%20to%20order%20Jannat%20ul%20Firdaus%20Attar%206ml" target="_blank" rel="noopener" aria-label="Order Jannat ul Firdaus on WhatsApp">Order on WhatsApp</a>
-      </article>
-      <article class="attar-card" style="--tint:#EADFCF">
-        <h3>Kasturi</h3>
-        <p class="price">₹149 <span>for 6ml</span></p>
-        <a class="btn-primary" href="https://wa.me/917386756611?text=Namaste%20214%20%F0%9F%99%8F%20I%27d%20like%20to%20order%20Kasturi%20Attar%206ml" target="_blank" rel="noopener" aria-label="Order Kasturi on WhatsApp">Order on WhatsApp</a>
-      </article>
+      <h2 id="pick-h">Pick your attar</h2>
+      <p class="sub">Energised at temples and by practitioners.<br />All three are for every day. ₹149 each, or any 3 for ₹399.</p>
+
+      <div class="picker" id="picker" hidden>
+        <div class="pick-row" data-name="Oud+Rose">
+          <div class="pick-info">
+            <h3 id="n1">Oud+Rose</h3>
+            <p>Deep, woody oud softened with rose. Rich and warm.</p>
+          </div>
+          <div class="stepper" role="group" aria-labelledby="n1">
+            <button type="button" class="minus" aria-label="Remove one Oud+Rose">&minus;</button>
+            <output class="qty" aria-live="polite" aria-label="Oud+Rose quantity">0</output>
+            <button type="button" class="plus" aria-label="Add one Oud+Rose">+</button>
+          </div>
+        </div>
+        <div class="pick-row" data-name="Jannat ul Firdaus">
+          <div class="pick-info">
+            <h3 id="n2">Jannat ul Firdaus</h3>
+            <p>Sweet, fresh and floral. A classic many people already know.</p>
+          </div>
+          <div class="stepper" role="group" aria-labelledby="n2">
+            <button type="button" class="minus" aria-label="Remove one Jannat ul Firdaus">&minus;</button>
+            <output class="qty" aria-live="polite" aria-label="Jannat ul Firdaus quantity">0</output>
+            <button type="button" class="plus" aria-label="Add one Jannat ul Firdaus">+</button>
+          </div>
+        </div>
+        <div class="pick-row" data-name="Kasturi">
+          <div class="pick-info">
+            <h3 id="n3">Kasturi</h3>
+            <p>A soft musk fragrance. Gentle and subtle.</p>
+          </div>
+          <div class="stepper" role="group" aria-labelledby="n3">
+            <button type="button" class="minus" aria-label="Remove one Kasturi">&minus;</button>
+            <output class="qty" aria-live="polite" aria-label="Kasturi quantity">0</output>
+            <button type="button" class="plus" aria-label="Add one Kasturi">+</button>
+          </div>
+        </div>
+
+        <div class="pick-total">
+          <div class="total-line" aria-live="polite" aria-atomic="true">
+            <p class="total"><span class="total-label">Total</span> <strong id="pick-total">₹0</strong> <span id="pick-count">0 bottles</span></p>
+            <p class="hint" id="pick-hint"></p>
+          </div>
+          <a class="btn-light pick-order" id="pick-order" role="link" aria-disabled="true" target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
       </div>
-      <p class="note">Courier is extra, at actual cost. External use only. Try a small amount on your inner arm first.</p>
+
+      <div class="pick-fallback" id="pick-fallback">
+        <ul>
+          <li>Oud+Rose: Deep, woody oud softened with rose. ₹149 for 6ml</li>
+          <li>Jannat ul Firdaus: Sweet, fresh and floral. ₹149 for 6ml</li>
+          <li>Kasturi: A soft musk fragrance. ₹149 for 6ml</li>
+          <li>Any 3 for ₹399, mixed or the same</li>
+        </ul>
+        <a class="btn-primary" href="https://wa.me/917386756611?text=Namaste%20214%2C%20I%20would%20like%20to%20order%20attar.%20My%20pincode%20is%3A%20" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+
+      <p class="note">6ml each. Courier is charged once, at actual cost. We confirm your dispatch date before you pay.</p>
       <p class="note">Image is illustrative. The label on your bottle has more details.</p>
     </div>
   </section>
 
+  <!-- HOW TO WEAR -->
+  <section class="wear"><div class="wrap split">
+    <h2>How to wear it</h2>
+    <ul class="wear-list">
+      <li>Dab a little on your wrists and neck, every day</li>
+      <li>For men and women</li>
+      <li>Fits in your pocket or purse</li>
+      <li>Try a small amount on your inner arm first</li>
+      <li>Let it settle on skin first, as it may mark light clothes</li>
+      <li>Keep it closed, away from heat and sunlight</li>
+      <li>External use only</li>
+    </ul>
+  </div></section>
 
   <!-- INTRO -->
   <section class="intro"><div class="wrap split">
@@ -267,5 +337,49 @@
     <p class="footer-note">Energised attar. An offering of WishNeww Ventures, a woman-owned enterprise in Secunderabad, Telangana.</p>
   </footer>
 
+  <script>
+  (function () {
+    try {
+      var picker = document.getElementById('picker'), fallback = document.getElementById('pick-fallback');
+      var rows = picker.querySelectorAll('.pick-row'), MAX = 12;
+      var totalEl = document.getElementById('pick-total'), countEl = document.getElementById('pick-count');
+      var hintEl = document.getElementById('pick-hint'), order = document.getElementById('pick-order');
+      var qty = [0, 0, 0];
+      function price(n) { return Math.floor(n / 3) * 399 + (n % 3) * 149; }
+      function sum() { return qty[0] + qty[1] + qty[2]; }
+      function render() {
+        var n = sum(), t = price(n);
+        rows.forEach(function (r, i) {
+          r.querySelector('.qty').textContent = qty[i];
+          r.querySelector('.minus').disabled = qty[i] === 0;
+          r.querySelector('.plus').disabled = n >= MAX;
+        });
+        totalEl.textContent = '\u20b9' + t;
+        countEl.textContent = n + (n === 1 ? ' bottle' : ' bottles');
+        var hint = '';
+        if (n >= MAX) hint = 'You save \u20b9' + (n / 3) * 48 + '. Message us for larger orders.';
+        else if (n > 0 && n % 3 === 2) hint = 'Add 1 more for just \u20b9101.';
+        else if (n > 0 && n % 3 === 0) hint = 'You save \u20b9' + (n / 3) * 48 + '.';
+        hintEl.textContent = hint;
+        if (n === 0) {
+          order.removeAttribute('href'); order.setAttribute('aria-disabled', 'true'); order.setAttribute('tabindex', '-1');
+        } else {
+          var parts = [];
+          rows.forEach(function (r, i) { if (qty[i]) parts.push(r.getAttribute('data-name') + ' x ' + qty[i]); });
+          var msg = 'Namaste 214, I would like: ' + parts.join(', ') + '. Total \u20b9' + t + ' plus courier. My pincode is: ';
+          order.href = 'https://wa.me/917386756611?text=' + encodeURIComponent(msg);
+          order.removeAttribute('aria-disabled'); order.removeAttribute('tabindex');
+        }
+      }
+      rows.forEach(function (r, i) {
+        r.querySelector('.plus').addEventListener('click', function () { if (sum() < MAX) { qty[i]++; render(); } });
+        r.querySelector('.minus').addEventListener('click', function () { if (qty[i] > 0) { qty[i]--; render(); } });
+      });
+      order.addEventListener('click', function (e) { if (sum() === 0) e.preventDefault(); });
+      render();
+      picker.hidden = false; fallback.hidden = true;
+    } catch (e) { /* picker failed: fallback prices and button stay visible */ }
+  })();
+  </script>
 </body>
 </html>
