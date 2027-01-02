@@ -10,18 +10,18 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="214" />
   <meta property="og:url" content="https://214.co.in/" />
-  <meta property="og:image" content="https://214.co.in/og-214.jpg" />
+  <meta property="og:image" content="https://214.co.in/og-214-three.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="214 attar bottle with a gold cap beside a red rose. Energised Attar, 6ml for ₹149, any 3 for ₹399." />
-  <meta property="og:image:secure_url" content="https://214.co.in/og-214.jpg" />
+  <meta property="og:image:alt" content="Three 214 attar bottles with gold caps: Oud+Rose, Jannat ul Firdaus and Kasturi. Energised Attar, 6ml for ₹149, any 3 for ₹399." />
+  <meta property="og:image:secure_url" content="https://214.co.in/og-214-three.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="214 | Energised Attar" />
   <meta name="twitter:description" content="Energised attar, 6ml for ₹149, or any 3 for ₹399. Oud+Rose, Jannat ul Firdaus and Kasturi. Energised at temples and by practitioners. Order on WhatsApp." />
-  <meta name="twitter:image" content="https://214.co.in/og-214.jpg" />
-  <meta name="twitter:image:alt" content="214 attar bottle with a gold cap beside a red rose. Energised Attar, 6ml for ₹149, any 3 for ₹399." />
+  <meta name="twitter:image" content="https://214.co.in/og-214-three.jpg" />
+  <meta name="twitter:image:alt" content="Three 214 attar bottles with gold caps: Oud+Rose, Jannat ul Firdaus and Kasturi. Energised Attar, 6ml for ₹149, any 3 for ₹399." />
   <meta name="theme-color" content="#3A0002" />
   <link rel="canonical" href="https://214.co.in/" />
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
@@ -71,13 +71,14 @@
     .wrap { max-width: 1080px; margin: 0 auto; }
     h1, h2, h3 { font-family: 'Cinzel', serif; line-height: 1.2; text-wrap: balance; }
     h2 { font-size: clamp(1.6rem, 4.5vw, 2.5rem); }
-    .hero { position: relative; overflow: hidden; background: #3A0002; color: #FFF3DF; padding-bottom: 60vw; }
+    .hero { position: relative; overflow: hidden; background: #2a0505; color: #FFF3DF; padding-bottom: calc(43vw + 24px); }
     .hero-text { position: relative; z-index: 2; padding: 1.25rem 1.5rem 0; }
     .hero h1 { font-size: clamp(3rem, 14.4vw, 6.2rem); font-weight: 700; line-height: 1; margin-bottom: 1.25rem; color: #FFE3B0; text-shadow: 0 0 60px rgba(255,150,50,0.45); }
     .hero p { font-size: 1.1rem; max-width: 27rem; }
     .hero-pic { position: absolute; left: 0; right: 0; bottom: 0; }
     .hero-pic picture, .hero-pic img { display: block; width: 100%; height: auto; }
-    .hero-pic img { aspect-ratio: 1080 / 1260; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(#0000, #000 18%); mask-image: linear-gradient(#0000, #000 18%); }
+    .hero-pic img { aspect-ratio: 1080 / 1640; object-fit: cover; object-position: 50% 100%; }
+    .hero-pic::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18%; background: linear-gradient(#2a0505, rgba(42, 5, 5, 0)); z-index: 1; pointer-events: none; }
     .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
     .hero-links a { display: inline-flex; align-items: center; min-height: 48px; color: #FFF6EA; text-underline-offset: 5px; }
     .hero-links .btn-light { background: #FFE3B0; color: #5A1408; padding: 0 1.6rem; font-weight: 600; text-decoration: none; border-radius: 2px; }
@@ -156,8 +157,8 @@
     #ordering, #attar { scroll-margin-top: 60px; }
 
     @media (min-width: 700px) {
-      .hero { padding-bottom: 40vw; }
-      .hero-pic img { aspect-ratio: 16 / 9; object-position: 50% 50%; }
+      .hero { padding-bottom: calc(24vw + 24px); }
+      .hero-pic img { aspect-ratio: 16 / 9; object-position: 50% 100%; }
       .hero-text { padding: 3rem 2.5rem 0; }
     }
     @media (min-width: 1100px) {
@@ -166,7 +167,8 @@
       .hero h1 { font-size: min(6.9vw, 6.6rem); }
       .hero-pic { top: 0; }
       .hero-pic picture, .hero-pic img { height: 100%; }
-      .hero-pic img { aspect-ratio: auto; object-fit: cover; object-position: 70% 50%; -webkit-mask-image: none; mask-image: none; }
+      .hero-pic img { aspect-ratio: auto; object-fit: cover; object-position: 50% 100%; }
+      .hero-pic::before { display: none; }
     }
     @media (min-width: 820px) {
       .pick-row { grid-template-columns: 120px 1fr auto; grid-template-areas: "img info step"; align-items: center; column-gap: 1.5rem; padding: 1.25rem 1.75rem; }
@@ -223,7 +225,7 @@
   </nav>
 
   <section class="hero">
-    <div class="hero-pic"><picture><source media="(min-width: 700px)" srcset="/214-hero-desktop.jpg" width="1920" height="1080" /><img src="/214-hero-phone.jpg" width="1080" height="1350" alt="214 attar bottle with a gold cap, beside a red rose" fetchpriority="high" /></picture></div>
+    <div class="hero-pic"><picture><source media="(min-width: 700px)" srcset="/214-hero3-desktop.jpg" width="1920" height="1080" /><img src="/214-hero3-phone.jpg" width="1080" height="1640" alt="Three 214 attar bottles with gold caps: Oud+Rose, Jannat ul Firdaus and Kasturi" loading="eager" fetchpriority="high" /></picture></div>
     <div class="hero-text">
       <p class="tagline">Faith over fear. Seva first.</p>
       <h1>Energised<br />Attar</h1>
@@ -344,7 +346,7 @@
     <h2>Temples and practitioners.</h2>
     <div>
     <p>We work with practitioners who do not advertise. They receive people who find them through word of mouth, and they give their time the way it was meant to be given, not as a service, as a calling.</p>
-    <p>Every batch of attar is energised at temples and by practitioners before it leaves. That is not a marketing line. It means someone who has spent their life in devotion handles each item with intention. And we set aside a part of every sale for seva.</p>
+    <p>Every batch of attar is energised at temples and by practitioners before it leaves. Someone who has spent their life in devotion handles each item with intention. And we set aside a part of every sale for seva.</p>
   </div></div></section>
 
   <!-- ORDER -->
